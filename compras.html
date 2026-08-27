@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compras | Cantina da Escola</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="barra-institucional">
+    <span>Portal do aluno</span>
+    <span>Atendimento no intervalo</span>
+  </div>
+  <div class="cabecalho marca">
+    <div>
+      <p class="nome-escola">ESCOLA EXEMPLO</p>
+    <h1>Fazer pedido</h1>
+    <p>Monte seu lanche para retirar no intervalo.</p>
+    </div>
+  </div>
+  <a class="carrinho-topo" href="compras.html">Meu carrinho <span id="carrinho-contador" hidden>0</span></a>
+</header>
+
+<nav>
+  <a href="index.html?entrada=1">Início</a>
+  <a href="cardapio.html">Cardápio</a>
+  <a class="ativo" href="compras.html">Compras</a>
+  <a href="Sobre.html">Escola</a>
+  <a href="login.html">Login</a>
+</nav>
+
+<main class="container compras">
+  <section class="pedido-area">
+    <div>
+      <p class="etiqueta">Passo 1</p>
+      <h2>Escolha seus produtos</h2>
+      <p class="subtitulo">Selecione os produtos, confira o resumo e informe sua sala para finalizar.</p>
+    </div>
+
+    <div class="lista-produtos-titulo">
+      <h3>Produtos disponíveis</h3>
+      <span>Escolha quantos quiser</span>
+    </div>
+
+    <div class="produtos-pedido" id="produtos-pedido"></div>
+  </section>
+
+  <aside class="resumo" aria-live="polite">
+    <p class="etiqueta">Passo 2</p>
+    <h2>Seu pedido</h2>
+    <div id="itens-pedido" class="itens-pedido">
+      <p class="vazio">Você ainda não escolheu nada.</p>
+    </div>
+    <div class="total">
+      <span>Total</span>
+      <strong id="total">R$ 0,00</strong>
+    </div>
+
+    <form id="form-pedido">
+      <label for="turma">Turma</label>
+      <select id="turma" name="turma" required>
+        <option value="">Selecione sua turma</option>
+        <option>1º Fundamental</option>
+        <option>2º Fundamental</option>
+        <option>3º Fundamental</option>
+        <option>4º Fundamental</option>
+        <option>5º Fundamental</option>
+        <option>6º Fundamental</option>
+        <option>7º Fundamental</option>
+        <option>8º Fundamental</option>
+        <option>9º Fundamental</option>
+        <option>1º Médio</option>
+        <option>2º Médio</option>
+        <option>3º Médio</option>
+      </select>
+
+      <label for="sala">Sala do aluno</label>
+      <select id="sala" name="sala" required>
+        <option value="">Selecione sua sala</option>
+        <option>Sala 1</option>
+        <option>Sala 2</option>
+        <option>Sala 3</option>
+        <option>Sala 4</option>
+        <option>Sala 5</option>
+        <option>Sala 6</option>
+        <option>Sala 7</option>
+        <option>Sala 8</option>
+        <option>Sala 9</option>
+        <option>Sala 10</option>
+      </select>
+
+      <button type="submit">Confirmar pedido</button>
+      <p id="mensagem" class="mensagem" role="status"></p>
+    </form>
+  </aside>
+</main>
+
+<footer>
+  <p>&copy; 2026 Cantina da Escola</p>
+</footer>
+
+<script>/*
+  const produtos = [
+    { nome: 'Coxinha', detalhe: 'Frango', preco: 6 },
+    { nome: 'Pão de queijo', detalhe: 'Quentinho', preco: 4 },
+    { nome: 'Mini pizza', detalhe: 'Mussarela', preco: 7 },
+    { nome: 'Suco natural', detalhe: '300 ml', preco: 5 },
+    { nome: 'Brigadeiro', detalhe: 'Chocolate', preco: 3 },
+    { nome: 'Sanduíche', detalhe: 'Natural', preco: 8 }
+  ];
+  const carrinho = {};
+  const produtosArea = document.querySelector('#produtos-pedido');
+  const itensPedido = document.querySelector('#itens-pedido');
+  const totalElemento = document.querySelector('#total');
+  const mensagem = document.querySelector('#mensagem');
+
+  function dinheiro(valor) {
+    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function mostrarProdutos() {
+    produtosArea.innerHTML = produtos.map((produto, indice) => `
+      <article class="produto-pedido">
+        <div>
+          <h3>${produto.nome}</h3>
+          <p>${produto.detalhe}</p>
+          <strong>${dinheiro(produto.preco)}</strong>
+        </div>
+        <button class="adicionar" type="button" data-indice="${indice}">Adicionar</button>
+      </article>
+    `).join('');
+  }
+
+  function atualizarPedido() {
+    const itens = Object.entries(carrinho).filter(([, quantidade]) => quantidade > 0);
+    let total = 0;
+
+    if (itens.length === 0) {
+      itensPedido.innerHTML = '<p class="vazio">Você ainda não escolheu nada.</p>';
+    } else {
+      itensPedido.innerHTML = itens.map(([indice, quantidade]) => {
+        const produto = produtos[indice];
+        total += produto.preco * quantidade;
+        return `
+          <div class="item-pedido">
+            <div>
+              <strong>${produto.nome}</strong>
+              <span>${dinheiro(produto.preco)} cada</span>
+            </div>
+            <div class="quantidade">
+              <button type="button" data-acao="diminuir" data-indice="${indice}" aria-label="Diminuir ${produto.nome}">-</button>
+              <span>${quantidade}</span>
+              <button type="button" data-acao="aumentar" data-indice="${indice}" aria-label="Aumentar ${produto.nome}">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    totalElemento.textContent = dinheiro(total);
+  }
+
+  produtosArea.addEventListener('click', (evento) => {
+    const botao = evento.target.closest('[data-indice]');
+    if (!botao) return;
+    const indice = botao.dataset.indice;
+    carrinho[indice] = (carrinho[indice] || 0) + 1;
+    atualizarPedido();
+  });
+
+  itensPedido.addEventListener('click', (evento) => {
+    const botao = evento.target.closest('[data-acao]');
+    if (!botao) return;
+    const indice = botao.dataset.indice;
+    carrinho[indice] += botao.dataset.acao === 'aumentar' ? 1 : -1;
+    atualizarPedido();
+  });
+
+  document.querySelector('#form-pedido').addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const total = totalElemento.textContent;
+    if (total === 'R$ 0,00') {
+      mensagem.textContent = 'Adicione pelo menos um produto ao pedido.';
+      return;
+    }
+    const nome = document.querySelector('#nome').value.trim();
+    mensagem.textContent = `Pedido de ${nome} confirmado. Total: ${total}. Retire no próximo intervalo.`;
+  });
+
+  mostrarProdutos();
+  atualizarPedido();
+*/</script>
+<script src="banco.js"></script>
+<script src="cart.js"></script>
+
+</body>
+</html>

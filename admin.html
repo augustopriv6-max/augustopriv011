@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administração | Cantina da Escola</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-admin">
+
+<header>
+  <div class="barra-institucional">
+    <span>Área administrativa</span>
+    <span>Gestão da Cantina da Escola</span>
+  </div>
+  <div class="cabecalho marca">
+    <div>
+      <p class="nome-escola">ESCOLA EXEMPLO</p>
+      <h1>Painel administrativo</h1>
+      <p>Acompanhamento de acessos e pedidos.</p>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="login-admin" class="login-box admin-login">
+    <p class="etiqueta">Acesso restrito</p>
+    <h2>Entrar como administrador</h2>
+    <p class="subtitulo">Somente a administração pode consultar estes dados.</p>
+    <form id="form-admin">
+      <label for="senha-admin">Senha</label>
+      <input id="senha-admin" type="password" placeholder="Digite a senha" required>
+      <button type="submit">Acessar painel</button>
+      <p id="erro-admin" class="mensagem" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="painel-admin" hidden>
+    <div class="painel-topo">
+      <div>
+        <p class="etiqueta">Visão geral</p>
+        <h2>Movimentação da cantina</h2>
+      </div>
+      <div class="acoes-painel">
+        <button id="atualizar-painel" class="botao-secundario" type="button">Atualizar</button>
+        <button id="sair-admin" class="botao-secundario" type="button">Sair</button>
+      </div>
+    </div>
+
+    <div class="ferramentas-painel">
+      <label for="filtro-turma">Filtrar por turma</label>
+      <select id="filtro-turma">
+        <option value="todas">Todas as turmas</option>
+      </select>
+      <button id="limpar-acessos" class="botao-perigo" type="button">Limpar acessos</button>
+      <button id="limpar-pedidos" class="botao-perigo" type="button">Limpar pedidos</button>
+    </div>
+
+    <div class="indicadores">
+      <div class="indicador"><span>Alunos registrados</span><strong id="total-usuarios">0</strong></div>
+      <div class="indicador"><span>Pedidos realizados</span><strong id="total-pedidos">0</strong></div>
+      <div class="indicador"><span>Valor dos pedidos</span><strong id="valor-pedidos">R$ 0,00</strong></div>
+    </div>
+
+    <div class="abas-admin" role="tablist" aria-label="Seções administrativas">
+      <button class="aba-admin ativa" type="button" role="tab" aria-selected="true" aria-controls="painel-pedidos" data-aba="pedidos">Pedidos</button>
+      <button class="aba-admin" type="button" role="tab" aria-selected="false" aria-controls="painel-contas" data-aba="contas">Mudança de senha</button>
+      <button class="aba-admin" type="button" role="tab" aria-selected="false" aria-controls="painel-alunos" data-aba="alunos">Alunos logados</button>
+    </div>
+
+    <section id="painel-contas" class="gerenciar-contas painel-admin-aba" data-painel="contas" role="tabpanel" hidden>
+      <div class="secao-admin-titulo">
+        <p class="etiqueta">Acessos</p>
+        <h3>Gerenciar contas de alunos</h3>
+      </div>
+      <div class="formularios-conta">
+        <form id="form-nova-conta" class="form-conta">
+          <h4>Cadastrar aluno</h4>
+          <label for="novo-nome">Nome</label>
+          <input id="novo-nome" type="text" placeholder="Nome do aluno" required>
+          <label for="novo-login">Login</label>
+          <input id="novo-login" type="text" placeholder="Ex.: joao.silva" required>
+          <label for="nova-turma">Turma</label>
+          <select id="nova-turma" required></select>
+          <label for="nova-senha">Senha</label>
+          <input id="nova-senha" type="password" placeholder="Crie uma senha" required>
+          <button type="submit">Cadastrar acesso</button>
+          <p id="mensagem-conta" class="mensagem" role="status"></p>
+        </form>
+
+        <form id="form-alterar-senha" class="form-conta">
+          <h4>Alterar senha</h4>
+          <label for="login-alterar">Login do aluno</label>
+          <input id="login-alterar" type="text" placeholder="Digite o login" required>
+          <label for="senha-alterar">Nova senha</label>
+          <input id="senha-alterar" type="password" placeholder="Digite a nova senha" required>
+          <button type="submit">Salvar nova senha</button>
+          <p id="mensagem-senha" class="mensagem" role="status"></p>
+        </form>
+      </div>
+
+      <div class="tabela-scroll contas-cadastradas">
+        <table>
+          <thead><tr><th>Nome</th><th>Login</th><th>Turma</th></tr></thead>
+          <tbody id="tabela-contas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="tabelas-admin">
+      <section id="painel-alunos" class="tabela-bloco painel-admin-aba" data-painel="alunos" role="tabpanel" hidden>
+        <h3>Alunos que entraram</h3>
+        <div class="tabela-scroll">
+          <table>
+            <thead><tr><th>Nome</th><th>Turma</th><th>Data e hora</th></tr></thead>
+            <tbody id="tabela-usuarios"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="painel-pedidos" class="tabela-bloco painel-admin-aba" data-painel="pedidos" role="tabpanel">
+        <h3>Pedidos realizados</h3>
+        <div class="tabela-scroll">
+          <table>
+            <thead><tr><th>Aluno</th><th>Turma</th><th>Sala</th><th>Itens</th><th>Total</th><th>Data e hora</th></tr></thead>
+            <tbody id="tabela-pedidos"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Cantina da Escola</p>
+</footer>
+
+<script src="banco.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

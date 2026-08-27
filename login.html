@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | Cantina da Escola</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-login">
+
+<main class="login-opcoes">
+  <section class="login-box">
+    <p class="etiqueta">Área do aluno</p>
+    <h1>Olá, aluno!</h1>
+    <p class="subtitulo">Entre com o login criado pela administração.</p>
+
+    <form id="form-login">
+      <label for="login-aluno">Login do aluno</label>
+      <input id="login-aluno" name="login" type="text" placeholder="Digite seu login" autocomplete="username" required>
+
+      <label for="senha-aluno">Senha</label>
+      <input id="senha-aluno" name="senha" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+
+      <button type="submit">Entrar como aluno</button>
+      <p id="erro-login" class="mensagem" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="login-box login-adm">
+    <p class="etiqueta">Área restrita</p>
+    <h2>Acesso ADM</h2>
+    <p class="subtitulo">Área exclusiva para acompanhar os acessos e pedidos.</p>
+
+    <form id="form-login-admin">
+      <label for="senha-admin-login">Senha do administrador</label>
+      <input id="senha-admin-login" type="password" placeholder="Digite a senha" required>
+
+      <button type="submit">Entrar como ADM</button>
+      <p id="erro-admin-login" class="mensagem" role="alert"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Cantina da Escola</p>
+</footer>
+
+<script src="banco.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

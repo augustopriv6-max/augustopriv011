@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio | Cantina da Escola</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="barra-institucional">
+    <span>Portal do aluno</span>
+    <span>Atendimento no intervalo</span>
+  </div>
+  <div class="cabecalho marca">
+    <div>
+      <p class="nome-escola">ESCOLA EXEMPLO</p>
+    <h1>Cardápio</h1>
+    <p>Opções preparadas para o intervalo.</p>
+    </div>
+  </div>
+  <a class="carrinho-topo" href="compras.html">Meu carrinho <span id="carrinho-contador" hidden>0</span></a>
+</header>
+
+<nav>
+  <a href="index.html?entrada=1">Início</a>
+  <a class="ativo" href="cardapio.html">Cardápio</a>
+  <a href="compras.html">Compras</a>
+  <a href="Sobre.html">Escola</a>
+  <a href="login.html">Login</a>
+</nav>
+
+<main class="container">
+  <div class="cabecalho-pagina">
+    <div>
+      <p class="etiqueta">Produtos disponíveis</p>
+      <h2>Cardápio do intervalo</h2>
+      <p class="subtitulo">Escolha uma opção e adicione ao seu pedido.</p>
+    </div>
+    <a class="btn" href="compras.html">Ver meu pedido</a>
+  </div>
+
+  <div class="titulo-secao">
+    <h3>Lanches e bebidas</h3>
+    <span>6 opções</span>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="card-info">
+        <h3>Coxinha</h3>
+        <p>Frango</p>
+      </div>
+      <div class="card-acao">
+        <span>R$ 6,00</span>
+        <a class="btn pequeno" href="compras.html" data-adicionar="0">Comprar</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-info">
+        <h3>Pão de queijo</h3>
+        <p>Quentinho</p>
+      </div>
+      <div class="card-acao">
+        <span>R$ 4,00</span>
+        <a class="btn pequeno" href="compras.html" data-adicionar="1">Comprar</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-info">
+        <h3>Mini pizza</h3>
+        <p>Mussarela</p>
+      </div>
+      <div class="card-acao">
+        <span>R$ 7,00</span>
+        <a class="btn pequeno" href="compras.html" data-adicionar="2">Comprar</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-info">
+        <h3>Suco natural</h3>
+        <p>300 ml</p>
+      </div>
+      <div class="card-acao">
+        <span>R$ 5,00</span>
+        <a class="btn pequeno" href="compras.html" data-adicionar="3">Comprar</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-info">
+        <h3>Brigadeiro</h3>
+        <p>Chocolate</p>
+      </div>
+      <div class="card-acao">
+        <span>R$ 3,00</span>
+        <a class="btn pequeno" href="compras.html" data-adicionar="4">Comprar</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-info">
+        <h3>Sanduíche</h3>
+        <p>Natural</p>
+      </div>
+      <div class="card-acao">
+        <span>R$ 8,00</span>
+        <a class="btn pequeno" href="compras.html" data-adicionar="5">Comprar</a>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Cantina da Escola</p>
+</footer>
+
+<script src="banco.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>
